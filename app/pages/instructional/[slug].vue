@@ -52,16 +52,16 @@ useHead({ title: `${doc.title} · 教学设计 · 得心研究院` })
 
 <style scoped>
 .detail { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 2rem; }
-.detail-header { grid-column: 1 / -1; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.detail-header { grid-column: 1 / -1; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border); }
 .detail-meta { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
-.doc-id { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-3); }
+.doc-id { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-text-light); }
 h1 { font-size: 1.5rem; margin: 0.25rem 0 0.5rem; }
-.description { color: var(--ink-2); margin: 0 0 0.75rem; }
+.description { color: var(--color-text-secondary); margin: 0 0 0.75rem; }
 .target {
   font-size: 0.8125rem;
-  color: var(--ink-2);
-  background: var(--surface-2);
-  border-left: 3px solid var(--line);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-secondary);
+  border-left: 3px solid var(--color-border);
   padding: 0.375rem 0.625rem;
   margin-bottom: 0.75rem;
 }
@@ -70,7 +70,7 @@ h1 { font-size: 1.5rem; margin: 0.25rem 0 0.5rem; }
   margin-right: 0.375rem;
 }
 .tags { margin-top: 0.5rem; }
-.tag { font-size: 0.75rem; color: var(--ink-3); margin-right: 0.5rem; }
+.tag { font-size: 0.75rem; color: var(--color-text-light); margin-right: 0.5rem; }
 .detail-body { grid-column: 1; min-width: 0; }
 @media (max-width: 60rem) { .detail { grid-template-columns: 1fr; } }
 </style>

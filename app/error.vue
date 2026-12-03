@@ -41,7 +41,7 @@ const detail = is404
   font-family: var(--font-mono);
   font-size: clamp(3.5rem, 10vw, 5.5rem);
   font-weight: 700;
-  color: var(--ink-3);
+  color: var(--color-text-light);
   line-height: 1;
   margin-bottom: 0.75rem;
   font-variant-numeric: tabular-nums;
@@ -51,7 +51,7 @@ const detail = is404
   margin: 0 0 0.75rem;
 }
 .err-detail {
-  color: var(--ink-2);
+  color: var(--color-text-secondary);
   margin: 0 0 1.75rem;
   font-size: 0.9375rem;
 }
@@ -66,14 +66,14 @@ const detail = is404
   border-radius: 6px;
   text-decoration: none;
   font-size: 0.9375rem;
-  background: var(--accent);
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
 }
-.err-btn:hover { background: var(--accent-2); }
+.err-btn:hover { background: var(--color-primary-hover); }
 .err-btn-secondary {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
+  background: var(--color-bg-white);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
 }
-.err-btn-secondary:hover { background: var(--surface-2); }
+.err-btn-secondary:hover { background: var(--color-bg-secondary); }
 </style>

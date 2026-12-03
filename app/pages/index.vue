@@ -56,7 +56,7 @@ const stats = [
 .home-hero {
   margin-bottom: 2.5rem;
   padding: 1.5rem 0 2rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-border);
 }
 .home-hero h1 {
   font-size: clamp(2rem, 4vw, 2.75rem);
@@ -65,7 +65,7 @@ const stats = [
   margin: 0 0 0.5rem;
 }
 .hero-sub {
-  color: var(--ink-2);
+  color: var(--color-text-secondary);
   margin: 0 0 1.5rem;
   font-size: 1rem;
   letter-spacing: 0.02em;
@@ -83,29 +83,29 @@ const stats = [
   min-width: 0;
   padding: 0.625rem 0.875rem;
   font-size: 0.9375rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   outline: none;
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--color-bg-white);
+  color: var(--color-text-primary);
 }
 .hero-search-input:focus {
-  border-color: var(--accent-2);
-  box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.12);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 .hero-search-btn {
   padding: 0.625rem 1.25rem;
   font-size: 0.9375rem;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
-  background: var(--accent);
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
   cursor: pointer;
   white-space: nowrap;
 }
 .hero-search-btn:hover {
-  background: var(--accent-2);
-  border-color: var(--accent-2);
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
 /* 篇数统计 */
@@ -121,23 +121,23 @@ const stats = [
 }
 .hero-stat dt {
   font-size: 0.8125rem;
-  color: var(--ink-3);
+  color: var(--color-text-light);
   margin-bottom: 0.125rem;
 }
 .hero-stat dd {
   margin: 0;
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--color-text-primary);
   font-variant-numeric: tabular-nums;
 }
 .hero-stat:hover dd {
-  color: var(--accent-2);
+  color: var(--color-primary);
 }
 .hero-stat-unit {
   font-size: 0.8125rem;
   font-weight: 400;
-  color: var(--ink-3);
+  color: var(--color-text-light);
 }
 
 @media (max-width: 40rem) {

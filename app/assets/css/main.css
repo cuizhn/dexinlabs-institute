@@ -1,103 +1,78 @@
-/* 字体自托管（ADR-006 §3.4：字体自托管，禁 Google Fonts）
-   字体文件来自主仓 dexinlabs/public/fonts（已子集化，2026-11-11 复制）。
-   宋体/黑体各 400/500/600/700 四档，浏览器只下载页面实际用到的字重。
-   子集覆盖清单见 public/fonts 下各族的 coverage.txt，许可见同目录 LICENSE.txt。
-   子集外的生僻字静默回退系统字体（Songti SC / PingFang SC 等）。 */
-@font-face {
-  font-family: 'Noto Serif SC';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/noto-serif-sc/NotoSerifSC-400-subset.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Noto Serif SC';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/noto-serif-sc/NotoSerifSC-500-subset.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Noto Serif SC';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/noto-serif-sc/NotoSerifSC-600-subset.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Noto Serif SC';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/noto-serif-sc/NotoSerifSC-700-subset.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Noto Sans SC';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/noto-sans-sc/NotoSansSC-400-subset.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Noto Sans SC';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/noto-sans-sc/NotoSansSC-500-subset.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Noto Sans SC';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/noto-sans-sc/NotoSansSC-600-subset.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Noto Sans SC';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/noto-sans-sc/NotoSansSC-700-subset.woff2') format('woff2');
-}
-
+/* ============ 设计令牌 ============ */
+/* 颜色：2026-12-03 Owner 裁定对齐主仓 —— token 名与色值直接取自主仓
+   dexinlabs/app/assets/css/variables.css 的同名档位，本站只定义实际消费的子集
+   （中性阶 / 结构线 / 唯一 Accent / 状态与高亮），不引入主仓的 --color-teach-*
+   教学语义六档与 --color-catalog-* 目录轮色。
+   深色层取主仓 :root[data-theme='dark'] 的同名值；本站的触发机制保持
+   prefers-color-scheme 跟随系统，不引入 data-theme 手动切换。
+   组件不得硬编码色值，只消费这里的 token。 */
 :root {
-  --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
-  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-mono: ui-monospace, 'JetBrains Mono', Consolas, monospace;
+  /* 让原生控件（滚动条 / 表单 / 输入光标）跟随主题 */
+  color-scheme: light;
 
-  /* 设计令牌（2026-11-11 页面美化第一档）
-     基调：暖白纸感 + 墨色文字 + 黛蓝主色。
-     彩色只留给 StatusBadge 的三套语义色（R11 + 第八批已裁，不同形不同色），
-     页面其余部分保持素色，不得引入第二套彩色体系。 */
-  --bg: #faf9f7;        /* 页面底色：暖白 */
-  --surface: #ffffff;   /* 卡片 / 面板 */
-  --surface-2: #f4f2ed; /* 代码块底、hover 底 */
-  --ink: #1f1e1c;       /* 主文字：墨色 */
-  --ink-2: #5c5952;     /* 次级文字 */
-  --ink-3: #948f85;     /* 弱化文字（ID、日期、面包屑） */
-  --line: #e8e4dc;      /* 分隔线：暖灰 */
-  --accent: #1e3a5f;    /* 主色：黛蓝（强调填充、当前态） */
-  --accent-2: #2c5282;  /* 链接色 */
+  /* ── 中性背景 ── */
+  --color-bg-primary: #fbfbfa;   /* 页面底色 */
+  --color-bg-secondary: #f4f4f5; /* 代码块底、行内代码底 */
+  --color-bg-white: #ffffff;     /* 卡片 / 面板 */
+
+  /* ── 中性文本（zinc 阶）── */
+  --color-text-primary: #18181b; /* 强调文字、标题、导航当前态 */
+  --color-text: #3f3f46;         /* 正文 */
+  --color-text-secondary: #52525b;
+  --color-text-light: #71717a;   /* 弱化文字（ID、日期、面包屑）；对页面底 4.7:1 */
+  --color-heading: #18181b;
+  --color-text-inverse: #ffffff; /* Accent 填充上的文字 */
+
+  /* ── 结构线（1px、低对比度）── */
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
+
+  /* ── 唯一 Accent（品牌蓝家族）── */
+  --color-primary: #245a7a;
+  --color-primary-hover: #2f6d92;      /* 填充态的 hover */
+  --color-primary-dark: #0b2742;       /* 文字链接的 hover */
+  --color-primary-light: rgba(36, 90, 122, 0.08);
+
+  /* ── 状态与高亮 ── */
+  --color-warning: #b08327;
+  --color-error: #c43e3e;
+  --color-mark-bg: rgba(176, 131, 39, 0.24);
+  --color-mark-text: #18181b;
+
+  /* ── 字体：全站系统字体栈（2026-12-03 裁定：去掉自托管 webfont）──
+     Windows→微软雅黑，macOS/iOS→苹方，其余→系统中文字体；正文不再用宋体。 */
+  --font-ui: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
 }
 
 html {
-  font-family: var(--font-serif);
+  font-family: var(--font-ui);
   line-height: 1.75;
-  color: var(--ink);
-  background: var(--bg);
+  color: var(--color-text);
+  background: var(--color-bg-primary);
 }
 
 body {
   margin: 0;
 }
 
+/* 标题色对齐主仓 reset.css 口径：正文用 --color-text，标题取 --color-heading */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-heading);
+}
+
 ::selection {
-  background: rgba(30, 58, 95, 0.14);
+  background: var(--color-primary-light);
+  color: var(--color-text-primary);
 }
 
 a {
-  color: var(--accent-2);
+  color: var(--color-primary);
 }
 
 code,
@@ -121,7 +96,7 @@ pre {
   font-weight: 600;
   margin: 2.5rem 0 0.75rem;
   padding-bottom: 0.375rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-border);
 }
 .prose h3 {
   font-size: 1.125rem;
@@ -137,12 +112,13 @@ pre {
   margin: 0.875rem 0;
 }
 .prose a {
-  color: var(--accent-2);
+  color: var(--color-primary);
   text-decoration: none;
-  border-bottom: 1px solid rgba(44, 82, 130, 0.35);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
 }
 .prose a:hover {
-  border-bottom-color: var(--accent-2);
+  color: var(--color-primary-dark);
+  border-bottom-color: currentColor;
 }
 .prose ul,
 .prose ol {
@@ -153,23 +129,23 @@ pre {
   margin: 0.25rem 0;
 }
 .prose li::marker {
-  color: var(--ink-3);
+  color: var(--color-text-light);
 }
 .prose blockquote {
   margin: 1.25rem 0;
   padding: 0.125rem 0 0.125rem 1rem;
-  border-left: 3px solid var(--line);
-  color: var(--ink-2);
+  border-left: 3px solid var(--color-border);
+  color: var(--color-text-secondary);
 }
 .prose code:not(pre code) {
   font-size: 0.875em;
-  background: var(--surface-2);
+  background: var(--color-bg-secondary);
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }
 .prose pre {
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   padding: 0.875rem 1rem;
   overflow-x: auto;
@@ -191,17 +167,18 @@ pre {
 }
 .prose th,
 .prose td {
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border);
   padding: 0.375rem 0.75rem;
   text-align: left;
 }
 .prose th {
-  background: var(--surface-2);
+  background: var(--color-bg-secondary);
+  color: var(--color-heading);
   font-weight: 600;
 }
 .prose hr {
   border: 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-border);
   margin: 2rem 0;
 }
 .prose img {
@@ -218,26 +195,42 @@ pre {
   font-size: 1.05em;
 }
 
-/* ============ 深色模式（第四档，令牌化后只需覆盖变量，不动组件） ============ */
-/* 跟随系统：prefers-color-scheme: dark；无需用户手动切换 */
+/* ============ 深色模式（令牌化后只需覆盖变量，不动组件） ============ */
+/* 跟随系统：prefers-color-scheme: dark；无需用户手动切换。
+   色值取主仓 :root[data-theme='dark'] 同名 token 的深色档（zinc 中性阶反转 + 品牌蓝提亮）。 */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141312;
-    --surface: #1c1b19;
-    --surface-2: #2a2824;
-    --ink: #e8e5de;
-    --ink-2: #b5b0a6;
-    --ink-3: #7a7569;
-    --line: #3a3732;
-    --accent: #4a7ec7;
-    --accent-2: #6b9fdc;
+    color-scheme: dark;
+
+    --color-bg-primary: #18181b;
+    --color-bg-secondary: #232327;
+    --color-bg-white: #1f1f23;
+
+    --color-text-primary: #f4f4f5;
+    --color-text: #d4d4d8;
+    --color-text-secondary: #a1a1aa;
+    --color-text-light: #8b8b94;
+    --color-heading: #fafafa;
+    /* 语义为「Accent 填充上的文字」，深色下反转为深墨 */
+    --color-text-inverse: #18181b;
+
+    --color-border: #2e2e33;
+    --color-border-strong: #3f3f46;
+
+    /* 品牌蓝在深底上提亮；-dark 的语义由「更深」反转为「更亮的强调态」 */
+    --color-primary: #5692b5;
+    --color-primary-hover: #74a8c6;
+    --color-primary-dark: #8fbad3;
+    --color-primary-light: rgba(86, 146, 181, 0.18);
+
+    --color-warning: #d0a24a;
+    --color-error: #e0736c;
+    --color-mark-bg: rgba(208, 162, 74, 0.28);
+    --color-mark-text: #f4f4f5;
   }
   /* KaTeX 是 svg，深色下需要反转色相滤镜 */
   .prose .katex {
     filter: invert(0.88) hue-rotate(180deg);
-  }
-  ::selection {
-    background: rgba(74, 126, 199, 0.3);
   }
 }
 

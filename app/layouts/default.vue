@@ -59,21 +59,21 @@ watch(() => route.path, () => { navOpen.value = false })
   align-items: baseline;
   gap: 1.5rem;
   padding: 1rem 0;
-  border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg-primary) 82%, transparent);
   backdrop-filter: blur(8px) saturate(1.4);
   -webkit-backdrop-filter: blur(8px) saturate(1.4);
 }
 /* color-mix 不被支持时回退（极旧浏览器） */
 @supports not (background: color-mix(in srgb, #fff 50%, transparent)) {
-  .site-header { background: var(--bg); }
+  .site-header { background: var(--color-bg-primary); }
 }
 
 .brand {
   font-weight: 600;
   font-size: 1.125rem;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 .site-nav {
   display: flex;
@@ -82,12 +82,12 @@ watch(() => route.path, () => { navOpen.value = false })
   margin-left: auto;
 }
 .site-nav a {
-  color: var(--ink-2);
+  color: var(--color-text-secondary);
   text-decoration: none;
   transition: color 0.12s ease;
 }
-.site-nav a.router-link-active { color: var(--ink); font-weight: 500; }
-.site-nav a:hover { color: var(--ink); }
+.site-nav a.router-link-active { color: var(--color-text-primary); font-weight: 500; }
+.site-nav a:hover { color: var(--color-text-primary); }
 .nav-search { /* margin-left: auto 已由父级 flex + nav margin-left:auto 处理 */ }
 
 /* 移动端折叠按钮（第三档） */
@@ -95,16 +95,16 @@ watch(() => route.path, () => { navOpen.value = false })
   display: none;
   margin-left: auto;
   background: none;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border);
   border-radius: 4px;
-  color: var(--ink-2);
+  color: var(--color-text-secondary);
   font-size: 1.125rem;
   line-height: 1;
   padding: 0.25rem 0.5rem;
   cursor: pointer;
   font-family: inherit;
 }
-.nav-toggle:hover { color: var(--ink); border-color: var(--ink-3); }
+.nav-toggle:hover { color: var(--color-text-primary); border-color: var(--color-text-light); }
 
 /* ============ 布局主体（第三档无改动） ============ */
 .site-main {
@@ -113,9 +113,9 @@ watch(() => route.path, () => { navOpen.value = false })
   width: 100%;
 }
 .site-footer {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-border);
   padding: 1rem 0;
-  color: var(--ink-3);
+  color: var(--color-text-light);
   font-size: 0.75rem;
 }
 
@@ -129,8 +129,8 @@ watch(() => route.path, () => { navOpen.value = false })
     flex-direction: column;
     gap: 0;
     min-width: 10rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
     border-radius: 6px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
     padding: 0.375rem 0;
@@ -142,7 +142,7 @@ watch(() => route.path, () => { navOpen.value = false })
     font-size: 0.875rem;
   }
   .site-nav a.router-link-active {
-    background: var(--surface-2);
+    background: var(--color-bg-secondary);
   }
   .nav-toggle { display: inline-flex; }
   .site-header {

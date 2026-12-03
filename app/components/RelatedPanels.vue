@@ -172,8 +172,8 @@ const hasPendingValidationWarning = (items: any[]) =>
 
 <style scoped>
 .related-panels {
-  background: var(--surface);
-  border-left: 1px solid var(--line);
+  background: var(--color-bg-white);
+  border-left: 1px solid var(--color-border);
   padding: 1rem 1.25rem;
   min-width: 16rem;
 }
@@ -181,7 +181,7 @@ const hasPendingValidationWarning = (items: any[]) =>
 .rp-section h4 {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--color-text-secondary);
   margin: 0 0 0.5rem;
   text-transform: none;
 }
@@ -195,24 +195,24 @@ const hasPendingValidationWarning = (items: any[]) =>
   align-items: center;
   gap: 0.5rem;
   padding: 0.375rem 0;
-  border-bottom: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--color-border);
   font-size: 0.875rem;
   flex-wrap: wrap;
 }
 .rp-id {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--ink-3);
+  color: var(--color-text-light);
   min-width: 4rem;
 }
 .rp-section a {
-  color: var(--accent-2);
+  color: var(--color-primary);
   text-decoration: none;
   flex: 1;
 }
 .rp-section a:hover { text-decoration: underline; }
 .rp-empty p {
-  color: var(--ink-3);
+  color: var(--color-text-light);
   font-size: 0.8125rem;
   margin: 0;
 }

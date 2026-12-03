@@ -221,20 +221,20 @@ function snippet(content: string): string {
 
 <style scoped>
 h1 { font-size: 1.5rem; margin: 0 0 0.5rem; }
-.page-desc { color: var(--ink-2); margin: 0 0 1.25rem; font-size: 0.9375rem; line-height: 1.6; }
+.page-desc { color: var(--color-text-secondary); margin: 0 0 1.25rem; font-size: 0.9375rem; line-height: 1.6; }
 
 .search-bar { margin-bottom: 0.75rem; }
 .search-input {
   width: 100%;
   padding: 0.625rem 0.875rem;
   font-size: 1rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   outline: none;
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--color-bg-white);
+  color: var(--color-text-primary);
 }
-.search-input:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.12); }
+.search-input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 12%, transparent); }
 
 .filters {
   display: flex;
@@ -243,33 +243,33 @@ h1 { font-size: 1.5rem; margin: 0 0 0.5rem; }
   margin-bottom: 1.25rem;
 }
 .filter-group { display: flex; align-items: center; gap: 0.375rem; }
-.filter-label { font-size: 0.8125rem; color: var(--ink-2); }
+.filter-label { font-size: 0.8125rem; color: var(--color-text-secondary); }
 .filter-btn {
   font-size: 0.8125rem;
   padding: 0.25rem 0.625rem;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink-2);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-white);
+  color: var(--color-text-secondary);
   border-radius: 999px;
   cursor: pointer;
 }
-.filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.filter-btn.active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
 .filter-select {
   font-size: 0.8125rem;
   padding: 0.25rem 0.5rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border);
   border-radius: 4px;
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--color-bg-white);
+  color: var(--color-text-primary);
 }
 
-.hint { color: var(--ink-2); font-size: 0.875rem; margin: 0 0 0.75rem; }
-.hint.error { color: #b91c1c; }
+.hint { color: var(--color-text-secondary); font-size: 0.875rem; margin: 0 0 0.75rem; }
+.hint.error { color: var(--color-error); }
 
 .results { list-style: none; padding: 0; margin: 0; }
 .result {
   padding: 0.875rem 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-border);
 }
 .result-head {
   display: flex;
@@ -278,16 +278,16 @@ h1 { font-size: 1.5rem; margin: 0 0 0.5rem; }
   flex-wrap: wrap;
   margin-bottom: 0.25rem;
 }
-.result-title { font-size: 1rem; color: var(--accent-2); text-decoration: none; font-weight: 500; }
+.result-title { font-size: 1rem; color: var(--color-primary); text-decoration: none; font-weight: 500; }
 .result-title:hover { text-decoration: underline; }
 .result-coll {
   font-size: 0.6875rem;
-  color: var(--ink-2);
-  background: var(--surface-2);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-secondary);
   padding: 0.0625rem 0.375rem;
   border-radius: 3px;
 }
-.result-crumb { font-size: 0.75rem; color: var(--ink-3); margin-bottom: 0.25rem; }
-.result-snippet { margin: 0; font-size: 0.875rem; color: var(--ink-2); line-height: 1.6; }
-.result-snippet :deep(mark) { background: #fef08a; color: inherit; padding: 0 0.125rem; border-radius: 2px; }
+.result-crumb { font-size: 0.75rem; color: var(--color-text-light); margin-bottom: 0.25rem; }
+.result-snippet { margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.6; }
+.result-snippet :deep(mark) { background: var(--color-mark-bg); color: var(--color-mark-text); padding: 0 0.125rem; border-radius: 2px; }
 </style>

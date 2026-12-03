@@ -74,16 +74,16 @@ const displayItems = () =>
   align-items: baseline;
   margin-bottom: 0.75rem;
   padding-bottom: 0.375rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-border);
 }
 .cl-header h3 {
   font-size: 1rem;
   margin: 0;
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 .cl-more {
   font-size: 0.8125rem;
-  color: var(--accent-2);
+  color: var(--color-primary);
   text-decoration: none;
 }
 .cl-items {
@@ -96,7 +96,7 @@ const displayItems = () =>
   align-items: center;
   gap: 0.75rem;
   padding: 0.5rem 0.5rem 0.5rem 0;
-  border-bottom: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--color-border);
   text-decoration: none;
   color: inherit;
   position: relative;
@@ -110,16 +110,16 @@ const displayItems = () =>
   transform: translateY(-50%);
   width: 3px;
   height: 0;
-  background: var(--accent);
+  background: var(--color-primary);
   border-radius: 2px;
   transition: height 0.15s ease;
 }
 .cl-item:hover::before { height: 60%; }
-.cl-item:hover .cl-title { color: var(--accent-2); }
+.cl-item:hover .cl-title { color: var(--color-primary); }
 .cl-id {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: var(--ink-3);
+  color: var(--color-text-light);
   flex-shrink: 0;
   min-width: 4rem;
 }
@@ -132,23 +132,23 @@ const displayItems = () =>
 }
 .cl-title {
   font-size: 0.9375rem;
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 .cl-desc {
   font-size: 0.8125rem;
-  color: var(--ink-3);
+  color: var(--color-text-light);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .cl-date {
   font-size: 0.75rem;
-  color: var(--ink-3);
+  color: var(--color-text-light);
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
 .cl-empty {
-  color: var(--ink-3);
+  color: var(--color-text-light);
   padding: 0.5rem 0;
 }
 </style>

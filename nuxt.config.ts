@@ -23,7 +23,7 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css', 'katex/dist/katex.min.css'],
 
-  // 字体自托管（ADR-006 §3.4，禁 Google Fonts）；字体文件由 Owner 提供后放入 public/fonts/
+  // 字体：全站系统字体栈（2026-12-03 Owner 裁定去自托管）；仍禁外部字体 CDN（ADR-006 §3.4）
   app: {
     head: {
       htmlAttrs: { lang: 'zh-CN' },
