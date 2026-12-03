@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 静态索引（Q14，已裁 A：gitignore 生成物，predev/prebuild 重建）
 // 验收口径：干净 clone 必须能完整重建
-// 依据：ADR-005 §3.2、09 §五.2
+// 依据：architecture/adr/ADR-005 §3.2、architecture/09 §五.2
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'

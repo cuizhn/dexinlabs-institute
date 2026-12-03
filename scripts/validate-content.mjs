@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 内容校验（E1–E9 + E10 + W1/W2）
-// 退出码契约（09 §三）：错误级 E* 命中 → 非 0；警告级 W*/E10 → 仍为 0。
-// 依据：ADR-005 §3.3（严重度唯一事实源）、ADR-004 §3.2（registry 五项）
+// 退出码契约（architecture/09 §三）：错误级 E* 命中 → 非 0；警告级 W*/E10 → 仍为 0。
+// 依据：architecture/adr/ADR-005 §3.3（严重度唯一事实源）、architecture/adr/ADR-004 §3.2（registry 五项）
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'

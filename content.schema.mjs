@@ -1,6 +1,6 @@
 // 三集合 frontmatter 形状的单一事实源（E9）
-// 依据：dexinlabs-research-architecture/adr/ADR-003-研究内容模型与文档规范.md §3.1–§3.3
-//       dexinlabs-research-architecture/adr/ADR-004-结论标识与状态模型.md §3.1/§3.3
+// 依据：architecture/adr/ADR-003-研究内容模型与文档规范.md §3.1–§3.3
+//       architecture/adr/ADR-004-结论标识与状态模型.md §3.1/§3.3
 //
 // 注意（V-0/P2 实测）：Config v3 的 `schema` 只用于生成 SQL 列，不做校验；
 // 非法取值会被原样存入并可通过 queryCollection 读出。因此运行时校验由

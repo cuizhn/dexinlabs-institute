@@ -1,39 +1,38 @@
 # 得心研究院 · 代码仓（`dexinlabs-institute`）
 
-本仓承载研究院研究站的运行代码、内容与构建配置（**Nuxt 4 + Nuxt Content v3**，详见架构文档 §三）。
+本仓承载研究院研究站的运行代码、内容与构建配置（**Nuxt 4 + Nuxt Content v3**，详见架构文档 §三），**并自 2026-12-03 起同时承载架构规范本体**。
 
 ## 架构规范的权威位置
 
-**架构规范不在本仓**，唯一权威来源是独立的架构文档仓：
+架构规范住在本仓顶层目录 **`architecture/`**（00-INDEX 至 11 共 14 份 Markdown + `adr/ADR-001～008` 八项架构决定 + Q10–Q12 两份裁定记录，共 22 份）。
 
-> `dexinlabs-research-architecture/`（与本仓同级目录）
+`architecture/` 是架构规范的**唯一权威来源**：规范修订直接改该目录内的文件，不在 `docs/` 或其他位置建立副本。
 
-该仓包含：00-INDEX 至 10 共 11 份 Markdown、`adr/ADR-001～008` 八项架构决定、Q10–Q12 裁定报告。**本仓不复制、不镜像、不建立竞争的规范副本**。
+## 仓库关系（D0 于 2026-12-03 改裁为单仓）
 
-## 仓库关系（D0 已裁，2026-11-11）
-
-| 仓 | 定位 | 权威 |
+| 位置 | 定位 | 权威 |
 | --- | --- | --- |
-| `dexinlabs-research-architecture` | 架构规范、ADR、裁定记录 | 唯一规范权威源 |
-| `dexinlabs-institute`（本仓） | Nuxt 4 + Content v3 运行代码、内容、构建配置 | 运行与内容权威源 |
+| `architecture/`（本仓内） | 架构规范、ADR、裁定记录 | 唯一规范权威源 |
+| 本仓其余目录（`app/` `content/` `server/` `scripts/`） | Nuxt 4 + Content v3 运行代码、内容、构建配置 | 运行与内容权威源 |
 
-两仓独立；本仓不使用 Git Submodule 绑定架构文档；若代码发现与规范不一致，**回到架构文档仓提修订，不在本仓就地改**。
+**改裁记录**：原独立仓 `dexinlabs-research-architecture` 于 2026-11-11 的 Owner 裁定 D0 = 方案 A（两仓分离）下承载规范；2026-12-03 Owner 改裁 D0 = 单仓，文档整体迁入本仓 `architecture/`，独立仓撤销删除。该仓的 12 个提交与 `v0.1.0-init` 标签**未随迁移保留**，`architecture/` 现为迁移时文件快照；裁定史口径见 `architecture/00-INDEX.md` 与 `architecture/10-P0仓库边界检查报告.md` 头部的第十批登记。
 
 ## 引用方式
 
-本仓代码、README 与注释中引用架构规范时，一律以**架构文档仓的文件/段落路径**引用，例如：
+本仓代码、README 与注释中引用架构规范时，一律以**本仓 `architecture/` 的文件/段落路径**引用，例如：
 
-- 退出码契约 → `dexinlabs-research-architecture/09-初始化执行计划与最终验收清单.md §三`
-- 校验规则 → `dexinlabs-research-architecture/adr/ADR-005-关联机制.md §3.3`
-- 三集合内容模型 → `dexinlabs-research-architecture/adr/ADR-003-研究内容模型与文档规范.md §3`
+- 退出码契约 → `architecture/09-初始化执行计划与最终验收清单.md §三`
+- 校验规则 → `architecture/adr/ADR-005-关联机制.md §3.3`
+- 三集合内容模型 → `architecture/adr/ADR-003-研究内容模型与文档规范.md §3`
 
-**不以本仓内复制品的形式存储规范**。
+**不在 `docs/` 或其他目录复制规范正文**，`architecture/` 之外不维护第二份。
 
 ## 本仓 `docs/` 的范围
 
 - 运行命令、开发回路、校验说明（`README.md`）
+- 写作模板（`templates/`）与技术验证报告（`v-reports/`）
 - 项目内部必要文档（如部署说明、团队协作约定）
-- **不含架构规范、ADR、裁定记录**——这些一律放在架构文档仓并通过路径引用
+- **不含架构规范、ADR、裁定记录**——这些一律放在 `architecture/` 并通过路径引用
 
 ## 运行命令
 
@@ -60,17 +59,17 @@ pnpm index                       # 只重建静态索引（.index/refs.json）
 
 ## 校验说明
 
-`scripts/validate-content.mjs` 的退出码契约以架构文档仓 `09-初始化执行计划与最终验收清单.md §三` 为唯一口径：
+`scripts/validate-content.mjs` 的退出码契约以 `architecture/09-初始化执行计划与最终验收清单.md §三` 为唯一口径：
 
 | 级别 | 规则 | 退出码 |
 | --- | --- | --- |
 | 错误级 | E1、E2、E3、E4、E5、E7、E9 | 非 0（阻断构建） |
 | 警告级 | E10、W2、W3 | 0（不阻断，仅报告） |
 
-- 规则定义与严重度以架构文档仓 `adr/ADR-005-关联机制.md §3.3` 为单一事实源。
+- 规则定义与严重度以 `architecture/adr/ADR-005-关联机制.md §3.3` 为单一事实源。
 - `E10`：`instructional.based_on` 指向 `pending-validation` 结论——报告含「未成立依据」字样，页面同时显示强警示，**不得**升级为阻断（R12）。
 - **E6（证据锚点存在性）与 E8（confirmed 裁定记录标记）尚未实现**，属已知缺口，见 `docs/v-reports/` 与 P7 收口记录。
 
-## 架构文档仓引用总入口
+## 架构规范引用总入口
 
-见架构文档仓根目录的 `00-INDEX.md`（交付索引）与 `adr/` 目录。
+见本仓 `architecture/00-INDEX.md`（交付索引）与 `architecture/adr/` 目录。规范修订直接改 `architecture/` 内文件，并在 `00-INDEX.md` 的修订批次链登记。
