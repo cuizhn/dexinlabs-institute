@@ -28,7 +28,7 @@
 
 | # | 功能 | 说明 |
 | --- | --- | --- |
-| S1 | 脚手架命令（new-research / new-finding / new-instructional；命令名随裁定 R8 同步） | 自动登记 ID + 生成骨架，降低 frontmatter 门槛 |
+| S1 | 脚手架命令（new-research / new-finding / new-instructional；命令名随裁定 R8 同步） | 自动登记 ID + 生成骨架，降低 frontmatter 门槛。**第十六批注（2026-12-03）：网页端定位被研究工作台「网页新建」（选集合→自动取号→registry 同一 commit，报告 12 §五 MW-2）吸收；CLI 脚手架保留为本地路径** |
 | S2 | 页头快捷搜索框 | 先有 F8 实现再放 UI（主仓 TODO 壳教训） |
 | S3 | 阅读页 TOC + 上一篇/下一篇 | queryCollectionItemSurroundings |
 | S4 | 校验报告可读化 | **错误（E1–E9）与警告（W1–W5 + E10）分栏**点名 ID/文件/字段，聚合输出；任何一级都不得静默（R2 底线，E10 级别已裁 R12） |

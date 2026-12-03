@@ -68,7 +68,7 @@ pnpm index                       # 只重建静态索引（.index/refs.json）
 
 - 规则定义与严重度以 `architecture/adr/ADR-005-关联机制.md §3.3` 为单一事实源。
 - `E10`：`instructional.based_on` 指向 `pending-validation` 结论——报告含「未成立依据」字样，页面同时显示强警示，**不得**升级为阻断（R12）。
-- **E6（证据锚点存在性）与 E8（confirmed 裁定记录标记）尚未实现**，属已知缺口，见 `docs/v-reports/` 与 P7 收口记录。
+- E6（证据锚点存在性）与 E8（confirmed 裁定记录标记）**已于 2026-11-11 收口期间补全实现**（`scripts/validate-content.mjs`；见 `architecture/11-P7收口验收报告.md` §四 O-1/O-2）。原「尚未实现」过时句按第十六批 D7 裁定于 2026-12-03 修正。
 
 ## 架构规范引用总入口
 
