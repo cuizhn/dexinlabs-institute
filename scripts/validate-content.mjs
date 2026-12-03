@@ -108,6 +108,11 @@ for (const collection of Object.keys(schemas)) {
       refsOut: refsClean
     })
 
+    // Q10d = A（07 第十六批）：validated 必须记录验证范围——条件形状契约，按 E9 报告
+    if (collection === 'instructional' && d.status === 'validated' && !d.validation_scope) {
+      err(`E9 ${rel} → validation_scope: status=validated 必须记录验证范围（Q10d 四要素：教学对象/教学内容/测量方式/结果与局限）`)
+    }
+
     for (const section of sections[collection]) {
       if (!new RegExp(`^#{2,3}\\s+${section}\\s*$`, 'm').test(content)) {
         warn(`W3 ${rel} 缺少「${section}」节（Q7 软约定，不阻断构建）`)

@@ -32,6 +32,18 @@ export default defineNuxtConfig({
     }
   },
 
-  // 阶段 1 禁止：不引入独立业务数据库 / 独立 API / 在线编辑
+  // 阶段 2（研究工作台 S2）已于 2026-12-03 第十六批获 Owner 实施授权：
+  // 自建最小编辑面 = Monaco 源码编辑 + schema 表单 + GitHub Git Data API 原子提交（报告 12 §四.3 / 报告 14 F3=A）。
+  // 仍禁止：独立业务数据库 / 独立 API 服务；写路径只有 Git（D6/R6 不变）。
+  runtimeConfig: {
+    // 工作台仓库与身份配置（D1/D3）；生产可用 NUXT_WORKBENCH_* 环境变量覆盖
+    workbench: {
+      repoOwner: 'cuizhn',
+      repoName: 'dexinlabs-institute',
+      branch: 'main',
+      ownerLogins: 'cuizhn' // 逗号分隔；confirmed 网页操作仅此名单（D3=R3）
+    }
+  },
+
   // 部署：Vercel Git 集成构建，Nitro 自动识别，不写 vercel.json（09 §5.3）
 })

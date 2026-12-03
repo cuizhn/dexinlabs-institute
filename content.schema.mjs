@@ -57,6 +57,17 @@ export const schemas = {
         chapter: z.string(),
         lesson: z.string()
       })
+      .optional(),
+    // Q10d = A（07 第十六批，2026-12-03）：validated 验证范围结构化字段（四要素）
+    // 「status=validated 时必须存在」为条件形状契约，由 validate-content.mjs 按 E9 报告
+    // （zod 对象保持纯净，避免 ZodEffects 破坏 Content v3 的 SQL 列生成）
+    validation_scope: z
+      .object({
+        audience: z.string().min(1), // 教学对象
+        content: z.string().min(1), // 教学内容
+        method: z.string().min(1), // 测量方式
+        outcome: z.string().min(1) // 结果与局限
+      })
       .optional()
   })
 }

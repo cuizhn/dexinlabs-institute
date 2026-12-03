@@ -36,6 +36,8 @@ watch(() => route.path, () => { navOpen.value = false })
     </main>
     <footer class="site-footer">
       <span>阶段 1 MVP 骨架 · 三集合状态徽标按集合分列（R11 + 第八批）</span>
+      <!-- 工作台入口 = Owner 裁定档位 2（2026-12-04）：页脚低调入口，不进主导航；D2 编辑仍需 PAT 登录 -->
+      <NuxtLink to="/workbench" class="footer-wb">研究工作台</NuxtLink>
     </footer>
   </div>
 </template>
@@ -117,7 +119,18 @@ watch(() => route.path, () => { navOpen.value = false })
   padding: 1rem 0;
   color: var(--color-text-light);
   font-size: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
 }
+.footer-wb {
+  margin-left: auto;
+  color: var(--color-text-light);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--color-text-light);
+}
+.footer-wb:hover { color: var(--color-text-secondary); }
 
 /* ============ 移动端断点：< 52rem ============ */
 @media (max-width: 52rem) {
