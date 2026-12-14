@@ -26,3 +26,10 @@ entries:
     created: '2026-11-11'
     path: content/instructional/sample-instructional.md
     retired: false
+
+  - id: R-0002
+    type: research
+    title: 数学知觉与知识可重建：得心培养目标探索
+    created: '2026-12-10'
+    path: content/research/R-0002.md
+    retired: false
