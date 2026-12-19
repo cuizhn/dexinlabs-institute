@@ -1,6 +1,6 @@
 # 跨仓待办：汉字 slug / URL 命名落地
 
-生成于 2026-12-16｜来源：R-0003、F-0002 第四轮裁定（Owner 已定）｜目标读者：切到 `dexinlabs-studio`（工坊）或 `dexinlabs`（主仓）session 时的执行代理
+生成于 2026-12-16｜来源：R-0004、F-0002 第四轮裁定（Owner 已定）｜目标读者：切到 `dexinlabs-studio`（工坊）或 `dexinlabs`（主仓）session 时的执行代理
 
 ## 一、命名裁定（背景，勿改）
 

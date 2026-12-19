@@ -36,9 +36,16 @@ entries:
 
   - id: R-0003
     type: research
+    title: 课程研究与生产流程：多角色研究、独立审查与人工裁定
+    created: '2026-12-19'
+    path: content/research/R-0003.md
+    retired: false
+
+  - id: R-0004
+    type: research
     title: 数学知识组织模型：Concept、Domain、Learning Unit、Concept Entry 与 Relationships 的讨论
     created: '2026-12-16'
-    path: content/research/R-0003.md
+    path: content/research/R-0004.md
     retired: false
 
   - id: F-0002
