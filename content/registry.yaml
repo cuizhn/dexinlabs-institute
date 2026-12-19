@@ -33,3 +33,45 @@ entries:
     created: '2026-12-10'
     path: content/research/R-0002.md
     retired: false
+
+  - id: R-0003
+    type: research
+    title: 数学知识组织模型：Concept、Domain、Learning Unit、Concept Entry 与 Relationships 的讨论
+    created: '2026-12-16'
+    path: content/research/R-0003.md
+    retired: false
+
+  - id: F-0002
+    type: findings
+    title: 得心数学课程采用四组件知识组织模型，Concept 附带独立的概念表条目形态
+    created: '2026-12-16'
+    path: content/findings/F-0002.md
+    retired: false
+
+  - id: 算式
+    type: concepts
+    title: 算式
+    created: '2026-12-16'
+    path: content/concepts/算式.md
+    retired: false
+
+  - id: 等式
+    type: concepts
+    title: 等式
+    created: '2026-12-16'
+    path: content/concepts/等式.md
+    retired: false
+
+  - id: 式
+    type: concepts
+    title: 式
+    created: '2026-12-16'
+    path: content/concepts/式.md
+    retired: false
+
+  - id: 数
+    type: concepts
+    title: 数
+    created: '2026-12-16'
+    path: content/concepts/数.md
+    retired: false

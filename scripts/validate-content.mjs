@@ -39,7 +39,7 @@ for (const entry of entries) {
       err(`E4 ${entry.id} 已登记但文件不存在：${entry.path ?? '(缺 path)'}`)
     }
   }
-  if (!['research', 'findings', 'instructional'].includes(entry.type)) {
+  if (!['research', 'findings', 'instructional', 'concepts'].includes(entry.type)) {
     err(`E4 ${entry.id} 的 type 非法：${entry.type}`)
   }
 }
@@ -94,6 +94,7 @@ for (const collection of Object.keys(schemas)) {
       if (d.superseded_by) refs_out.push(d.superseded_by)
     }
     if (collection === 'instructional') refs_out.push(...d.based_on, ...d.research)
+    if (collection === 'concepts') refs_out.push(...d.related)
 
     const refsClean = refs_out
       .map((x) => String(x).trim())
@@ -142,6 +143,9 @@ for (const [sourceId, src] of docs) {
     for (const t of src.data.findings ?? []) addIncoming(t, sourceId, 'findings')
     for (const t of src.data.related ?? []) addIncoming(t, sourceId, 'related')
   }
+  if (src.type === 'concepts') {
+    for (const t of src.data.related ?? []) addIncoming(t, sourceId, 'related')
+  }
 }
 
 for (const [id, doc] of docs) {
@@ -180,6 +184,7 @@ for (const [id, doc] of docs) {
   if (type === 'findings' && data.superseded_by) refs.push(['superseded_by', [data.superseded_by], 'findings', 'F'])
   if (type === 'instructional') refs.push(['based_on', data.based_on, 'findings', 'F'])
   if (type === 'instructional') refs.push(['research', data.research, 'research', 'R'])
+  if (type === 'concepts') refs.push(['related', data.related, 'concepts', 'G'])
 
   for (const [field, arr, expectedType, idPrefix] of refs) {
     for (const target of arr ?? []) {

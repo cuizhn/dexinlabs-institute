@@ -1,6 +1,7 @@
-// 三集合 frontmatter 形状的单一事实源（E9）
+// 四集合 frontmatter 形状的单一事实源（E9）
 // 依据：architecture/adr/ADR-003-研究内容模型与文档规范.md §3.1–§3.3
 //       architecture/adr/ADR-004-结论标识与状态模型.md §3.1/§3.3
+//       content/findings/F-0002.md（概念表条目作为第四集合，2026-12-16 Owner 裁定）
 //
 // 注意（V-0/P2 实测）：Config v3 的 `schema` 只用于生成 SQL 列，不做校验；
 // 非法取值会被原样存入并可通过 queryCollection 读出。因此运行时校验由
@@ -11,6 +12,9 @@ const ID = {
   research: /^R-\d{4}$/,
   findings: /^F-\d{4}$/,
   instructional: /^C-\d{4}$/,
+  // 概念条目使用汉字 ID（如「算式」「等式」「式」「数」），同时作为 URL 段和跨项目引用锚。
+  // 规则：汉字开头，后接汉字/数字/英文字母。禁止空格、标点、下划线。
+  concepts: /^[\u4e00-\u9fff][\u4e00-\u9fff0-9a-zA-Z]*$/,
   // 可带证据锚点的 research 引用：R-0001 或 R-0001#ev-01（E6 校验锚点存在性）
   researchWithAnchor: /^R-\d{4}(#ev-\d+)?$/
 }
@@ -45,6 +49,16 @@ export const schemas = {
     superseded_by: z.string().nullable().default(null)
   }),
 
+  // 三集合内容模型（R8 正式名称 + 第七批 R13 划分口径）
+  // 概念表条目（G-xxxx）：百科形态，独立于课时流水线
+  concepts: z.object({
+    ...common,
+    docId: z.string().regex(ID.concepts),
+    basicity: z.enum(['全局基础', '领域基础', '局部基础', '普通概念']),
+    domain: z.string().min(1),
+    related: z.array(z.string().regex(ID.concepts)).default([])
+  }),
+
   instructional: z.object({
     ...common,
     docId: z.string().regex(ID.instructional),
@@ -77,11 +91,14 @@ export const sections = {
   research: ['研究问题', '研究过程', '研究证据', '研究分析', '研究结论', '待解决问题', '关联研究'],
   findings: ['结论陈述', '研究依据', '推导过程', '适用范围', '限制与反例', '参考文献', '状态与修订记录'],
   // Q10c：三节是 designing → ready-for-validation 的转换前置条件，此处只做 lint 提示
-  instructional: ['设计目标', '设计依据', '教学结构']
+  instructional: ['设计目标', '设计依据', '教学结构'],
+  // 概念表条目：分节固定但并非每条都全用（非示例、分类是选填）
+  concepts: ['定义', '要素', '特点', '示例', '应用场景', '相关概念']
 }
 
 export const sources = {
   research: 'research/**/*.md',
   findings: 'findings/**/*.md',
-  instructional: 'instructional/**/*.md'
+  instructional: 'instructional/**/*.md',
+  concepts: 'concepts/**/*.md'
 }
