@@ -33,3 +33,10 @@ entries:
     created: '2026-12-10'
     path: content/research/R-0002.md
     retired: false
+
+  - id: R-0003
+    type: research
+    title: 课程研究与生产流程：多角色研究、独立审查与人工裁定
+    created: '2026-12-19'
+    path: content/research/R-0003.md
+    retired: false
