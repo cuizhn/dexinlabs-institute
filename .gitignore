@@ -31,3 +31,6 @@ content/.index/
 
 # 调试临时文件
 *.log
+
+# 会话/临时工作目录
+tmp/
