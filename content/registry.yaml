@@ -48,6 +48,13 @@ entries:
     path: content/research/R-0004.md
     retired: false
 
+  - id: R-0005
+    type: research
+    title: 数学知识领域导论的定位与设计原则
+    created: '2026-12-21'
+    path: content/research/R-0005.md
+    retired: false
+
   - id: F-0002
     type: findings
     title: 得心数学课程采用四组件知识组织模型，Concept 附带独立的概念表条目形态
