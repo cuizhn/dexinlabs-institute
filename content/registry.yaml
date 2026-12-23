@@ -89,3 +89,10 @@ entries:
     created: '2026-12-16'
     path: content/concepts/数.md
     retired: false
+
+  - id: R-0006
+    type: research
+    title: 课程内容片段引用与知识词条辅助引用的初步构想
+    created: '2026-12-23'
+    path: content/research/R-0006.md
+    retired: false
