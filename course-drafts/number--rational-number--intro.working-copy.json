@@ -1,0 +1,892 @@
+{
+  "schemaVersion": 1,
+  "frontmatter": {
+    "title": "认识有理数",
+    "order": 1,
+    "genre": "concept",
+    "status": "ready",
+    "prerequisites": []
+  },
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "为什么要重新认识数？"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "从1，2，3开始，我们开始了数学之旅，因为他们都是大自然中存在的，所以我们叫他们自然数，后来一个蛋糕分给全家人吃的问题让我们认识了分数，比如"
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "\\frac{1}{4}"
+            }
+          },
+          {
+            "type": "text",
+            "text": "，{此处为内容占位引入小数}，我们认识了小数，比如3.1415。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "哦，差点忘了表示什么都没有的 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "0"
+            }
+          },
+          {
+            "type": "text",
+            "text": "。"
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "0"
+            }
+          },
+          {
+            "type": "text",
+            "text": "是一个非常特别的数字，因为他表示什么都没有，{此处有待优化}"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "我们学习过数字的比大小，那么你有没有发现，我们目前为止所学习的数字最小的是哪个？"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "是的，就是"
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "0"
+            }
+          },
+          {
+            "type": "text",
+            "text": "。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "那么还有 数字比"
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "0"
+            }
+          },
+          {
+            "type": "text",
+            "text": "还小吗？"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "是的，还有。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "打开家长的手机银行看账单，同一笔数量的钱会出现两种写法：进来 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "50"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 元，记作 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "+50.00"
+            }
+          },
+          {
+            "type": "text",
+            "text": "；出去 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "50"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 元，记作 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "-50.00"
+            }
+          },
+          {
+            "type": "text",
+            "text": "。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "温度也是：零上 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "5"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 度记作 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "5"
+            }
+          },
+          {
+            "type": "text",
+            "text": "，零下 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "5"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 度呢？要是也只写 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "5"
+            }
+          },
+          {
+            "type": "text",
+            "text": "，\"零下\"就丢了——丢掉的恰恰是最要紧的信息："
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "方向"
+          },
+          {
+            "type": "text",
+            "text": "。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "问题不在数本身，而在记录："
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "5"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 度与零下 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "5"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 度、赚 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "50"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 与欠 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "50"
+            }
+          },
+          {
+            "type": "text",
+            "text": "，数量一样、意义相反。只用\"有多少\"的数，我们记不下世界的另一半。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "电梯按钮上的 B1、B2 干的是同一件事：给\"地面以下\"一个正式名分。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "温度、欠钱、地下层——三个完全不同的场景。数学家没有为每种情况各造一套记号，他们找的是一个"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "统一办法"
+          },
+          {
+            "type": "text",
+            "text": "。那会是什么？"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "有理数也许是\"带方向的数\"？"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "给相反方向一个记号的办法，就是让数带上"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "负号"
+          },
+          {
+            "type": "text",
+            "text": "："
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "-5"
+            }
+          },
+          {
+            "type": "text",
+            "text": "、"
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "-50"
+            }
+          },
+          {
+            "type": "text",
+            "text": "。这个扩张出来的新家族，名字就叫"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "有理数"
+          },
+          {
+            "type": "text",
+            "text": "。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "先记住一个"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "还等待检验的猜测"
+          },
+          {
+            "type": "text",
+            "text": "："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "有理数也许是\"带方向的数\"。"
+              },
+              {
+                "type": "mathInline",
+                "attrs": {
+                  "latex": "5"
+                }
+              },
+              {
+                "type": "text",
+                "text": " 可以是向前走 "
+              },
+              {
+                "type": "mathInline",
+                "attrs": {
+                  "latex": "5"
+                }
+              },
+              {
+                "type": "text",
+                "text": " 步，"
+              },
+              {
+                "type": "mathInline",
+                "attrs": {
+                  "latex": "-5"
+                }
+              },
+              {
+                "type": "text",
+                "text": " 就是向后走 "
+              },
+              {
+                "type": "mathInline",
+                "attrs": {
+                  "latex": "5"
+                }
+              },
+              {
+                "type": "text",
+                "text": " 步——真的是这样吗？这一章见分晓。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "它严格来说是什么、家族内部怎么分类，本章后面的课会一课一课把地图画全。今天你只要知道：它进场补的是\"记不下方向\"这个缺口——至于它到底会多少本事，接着读下去才知道。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "顺便留意两个小现象，现在不用回答："
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "mathInline",
+                    "attrs": {
+                      "latex": "0.5"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 和 "
+                  },
+                  {
+                    "type": "mathInline",
+                    "attrs": {
+                      "latex": "\\frac{1}{2}"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 明明是同一个数，为什么要准备两种写法？"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "mathInline",
+                    "attrs": {
+                      "latex": "-3"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 是负数？是整数？会不会一个数同时占两个身份？"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "再顺带一个冷知识：有理数的英文是 "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "rational number"
+          },
+          {
+            "type": "text",
+            "text": "，而 rational 的本义其实是 ratio（"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "比"
+          },
+          {
+            "type": "text",
+            "text": "）——这名字在早年翻译中将错就错，并不是\"有道理的数\"。这位主角和\"比\"有怎样的亲缘关系，你现在还看不出来；没关系，后面某节课你会再次撞见这条线索。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "小学算 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "3 - 5"
+            }
+          },
+          {
+            "type": "text",
+            "text": "，数不出——自然数这口\"锅\"接不住它。把负数请进来之后，减法是不是就永远算得出了？那乘法、除法呢，比如 "
+          },
+          {
+            "type": "mathInline",
+            "attrs": {
+              "latex": "1 \\div 2"
+            }
+          },
+          {
+            "type": "text",
+            "text": "？这些\"锅\"能不能都接住每种运算，本章后面会一口一口验证——这里先不剧透。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "这一章将带我们去哪里"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "接下来的课，沿着一条线走。每条都是一个"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "你现在答不上来"
+          },
+          {
+            "type": "text",
+            "text": "的问题——章末的最后一课会带我们回头，把它们一条条划掉："
+          }
+        ]
+      },
+      {
+        "type": "orderedList",
+        "attrs": {
+          "start": 1,
+          "type": null
+        },
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "正数和负数"
+                  },
+                  {
+                    "type": "text",
+                    "text": " —— 负号的真面目："
+                  },
+                  {
+                    "type": "mathInline",
+                    "attrs": {
+                      "latex": "-5"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 里的\"−\"和 "
+                  },
+                  {
+                    "type": "mathInline",
+                    "attrs": {
+                      "latex": "5 - 3"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 里的\"−\"，长得一样，意思相同吗？"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "数轴与相反数"
+                  },
+                  {
+                    "type": "text",
+                    "text": " —— 数能住进一条直线吗？"
+                  },
+                  {
+                    "type": "mathInline",
+                    "attrs": {
+                      "latex": "-5"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 和 "
+                  },
+                  {
+                    "type": "mathInline",
+                    "attrs": {
+                      "latex": "5"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 是什么关系？"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "绝对值"
+                  },
+                  {
+                    "type": "text",
+                    "text": " —— \"离起点的距离\"怎么变成数的大小标签？两个负数怎么比大小？"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "有理数的加减法"
+                  },
+                  {
+                    "type": "text",
+                    "text": " —— 带着方向的数怎么相加？小学的加法法则还够用吗？"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "有理数的乘除与乘方"
+                  },
+                  {
+                    "type": "text",
+                    "text": " —— 负负为什么得正？这一次不背口诀，自己发现。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "dexinContainer",
+        "attrs": {
+          "name": "hint",
+          "attrs": {
+            "level": "info"
+          }
+        },
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "每一课都不要求你一口气学会，只要求你带着上一课末尾的问题来。等这章走完再回头看这张地图，你会发现自己已经能把每个问题讲给别人听了。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "dexinContainer",
+        "attrs": {
+          "name": "hint",
+          "attrs": {
+            "level": "reflect"
+          }
+        },
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "开学小调查，不查资料、不问别人：你猜 "
+              },
+              {
+                "type": "mathInline",
+                "attrs": {
+                  "latex": "(-2) \\times (-3)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " 等于 "
+              },
+              {
+                "type": "mathInline",
+                "attrs": {
+                  "latex": "6"
+                }
+              },
+              {
+                "type": "text",
+                "text": " 还是 "
+              },
+              {
+                "type": "mathInline",
+                "attrs": {
+                  "latex": "-6"
+                }
+              },
+              {
+                "type": "text",
+                "text": "？更重要的是，把你\"凭什么这么猜\"的一句话理由记下来。第 5 课你会亲手发现规律，到那天再回头看今天的理由，一定很有意思。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "今天我们看到的只是几个小小的问题。你不知道答案——没关系，"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "接下来的课，就是一步一步把这些答案自己找出来"
+          },
+          {
+            "type": "text",
+            "text": "。到章末回头看时，你还会撞见一个连整个有理数家族都回答不了的问题。留到今天再说。"
+          }
+        ]
+      }
+    ]
+  }
+}
